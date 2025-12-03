@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Little Deflated Ball</title>
+<style>
+:root {
+  --bg: #f0e5d8;
+  --bg-alt: #ffe4c4;
+  --card-bg: #fff8f0;
+  --accent: #d19aff; /* pastel purple for children's story */
+  --accent-soft: rgba(209, 154, 255, 0.15);
+  --text: #4b2e2e;
+  --muted: #8b5e5e;
+  --danger: #f97373;
+  --success: #4ade80;
+  --warning: #facc15;
+  --radius-lg: 18px;
+  --radius-full: 999px;
+}
+
+/* Reset box-sizing for all elements */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #ffe4c4 0, #f0e5d8 55%, #fff 100%);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* Main page container */
+.page {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+/* Header hero section styling */
+header.hero {
+  padding: 2rem 2.5rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(209, 154, 255, 0.15), rgba(209, 154, 255, 0.20));
+  border: 1px solid rgba(139, 94, 94, 0.3);
+  box-shadow: 0 25px 60px rgba(15, 23, 42, 0.9);
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+/* Genre pill style */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  color: var(--muted);
+  margin-top: 0.5rem;
+}
+
+/* Main title styling in hero */
+.hero-title {
+  font-size: 2.5rem;
+  margin: 0.75rem 0 0.25rem;
+  color: var(--text);
+}
+
+/* Subtitle or logline styling */
+.hero-subtitle {
+  color: var(--muted);
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+/* Sections styling */
+.section {
+  margin-bottom: 2rem;
+}
+
+/* Section header style */
+.section-title {
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* Card style for content blocks */
+.section-card {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(139, 94, 94, 0.9);
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.7);
+}
+
+/* Grid for character cards */
+.grid-characters {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+
+/* Each character card style */
+.character-card {
+  background: var(--bg-alt);
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(139, 94, 94, 0.8);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header layout inside character card */
+.character-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+/* Role badge styles */
+.role-badge {
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-full);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: 1px solid rgba(139, 94, 94, 0.7);
+}
+
+/* Role independent styles for different roles */
+.role-protagonist { background: rgba(52, 211, 153, 0.12); border-color: #34d399; }
+.role-antagonist  { background: rgba(248, 113, 113, 0.12); border-color: #f87171; }
+.role-mentor      { background: rgba(129, 140, 248, 0.18); border-color: #8b5cf6; }
+.role-love_interest { background: rgba(244, 114, 182, 0.18); border-color: #f472b6; }
+.role-supporting { background: rgba(125, 211, 255, 0.18); border-color: #0ea5e9; }
+
+/* List styles for key locations and themes */
+ul.clean {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.25rem 0 0;
+}
+
+ul.clean li::before {
+  content: "• ";
+  color: var(--accent);
+  font-weight: bold;
+}
+
+/* Highlights grid styles */
+.highlight-strip {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 800px) {
+  .highlight-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="hero">
+  <div class="pill">Children's Fiction / Moral Tale</div>
+  <h1 class="hero-title">The Little Deflated Ball</h1>
+  <p class="hero-subtitle">A poor girl’s cherished toy teaches a rich girl the importance of kindness and friendship, leading to a heartwarming change for both.</p>
+  <p><strong>Theme(s):</strong> Kindness</p>
+</header>
+
+<main>
+<section class="section">
+  <h2 class="section-title">Characters</h2>
+  <div class="grid-characters">
+    <div class="character-card">
+      <div class="character-header">
+        <h3>The Poor Girl</h3>
+        <div class="role-badge role-protagonist">PROTAGONIST</div>
+      </div>
+      <p>A kind-hearted, humble girl who loves her simple deflated ball.</p>
+      <p><strong>Motivation:</strong> To find happiness and acceptance among her peers.</p>
+      <p><strong>Arc:</strong> Learns that kindness and forgiveness bring true happiness and friendship.</p>
+    </div>
+    <div class="character-card">
+      <div class="character-header">
+        <h3>The Rich Girl</h3>
+        <div class="role-badge role-antagonist">ANTAGONIST</div>
+      </div>
+      <p>A wealthy girl who initially steals the deflated ball out of loneliness and insecurity.</p>
+      <p><strong>Motivation:</strong> To feel noticed and loved through her possessions.</p>
+      <p><strong>Arc:</strong> Learns that kindness and genuine friendship are more valuable than material wealth.</p>
+    </div>
+    <div class="character-card">
+      <div class="character-header">
+        <h3>Fairy Godmother</h3>
+        <div class="role-badge role-mentor">MENTOR</div>
+      </div>
+      <p>A magical being who guides the moral lesson, intervening to teach kindness.</p>
+      <p><strong>Motivation:</strong> To promote kindness and compassion among children.</p>
+      <p><strong>Arc:</strong> Ensures the lesson is learned and fosters reconciliation.</p>
+    </div>
+    <div class="character-card">
+      <div class="character-header">
+        <h3>Other Children</h3>
+        <div class="role-badge role-supporting">SUPPORTING</div>
+      </div>
+      <p>Peers who enjoy playing with the deflated ball, representing innocence and community.</p>
+      <p><strong>Motivation:</strong> To have fun and be friendly.</p>
+      <p><strong>Arc:</strong> Show how the simple joy of play unites everyone.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+<h2 class="section-title">Setting</h2>
+<div class="section-card">
+  <p><strong>Time Period:</strong> Contemporary or timeless children's story setting</p>
+  <p><strong>Location:</strong> A small town or neighborhood</p>
+  <p><strong>Atmosphere:</strong> Whimsical, warm, and instructive</p>
+  <p><strong>Key Locations:</strong></p>
+  <ul class="clean">
+    <li>Schoolyard</li>
+    <li>Child's home</li>
+    <li>Magical clearing or garden where fairy godmother appears</li>
+  </ul>
+  <p><strong>Cultural Context:</strong> Values humility, kindness, and the importance of friendship over material possessions.</p>
+</div>
+</section>
+
+<section class="section">
+<h2 class="section-title">Plot</h2>
+<div class="section-card">
+  <p><strong>Hook:</strong> A humble girl with her beloved deflated ball arrives at school.</p>
+  <p><strong>Conflict:</strong> The rich girl steals and hides the ball out of insecurity and loneliness.</p>
+  <p><strong>Stakes:</strong> The loss of friendship and the opportunity to learn a vital lesson in kindness.</p>
+  <p><strong>Resolution Hint:</strong> The fairy godmother intervenes to teach a lesson in compassion, leading to forgiveness and newfound friendship.</p>
+</div>
+</section>
+
+<section class="section">
+<h2 class="section-title">Themes & Unique Elements</h2>
+<div class="section-card">
+  <p><strong>Themes:</strong></p>
+  <ul class="clean">
+    <li>Kindness</li>
+  </ul>
+  <p><strong>Unique Elements:</strong></p>
+  <ul class="clean">
+    <li>Use of a whimsical fairy godmother to teach a moral lesson</li>
+    <li>A simple object (the deflated ball) as a symbol of joy and innocence</li>
+  </ul>
+</div>
+</section>
+
+<section class="section">
+<h2 class="section-title">Narrative Highlights</h2>
+<div class="highlight-strip">
+  <div class="section-card">
+    <h3 class="section-title">The Deflated Ball</h3>
+    <p>A simple, cherished object representing innocence and joy, central to the story's moral lesson.</p>
+  </div>
+  <div class="section-card">
+    <h3 class="section-title">Moral Dilemma</h3>
+    <p>The rich girl’s choice between taking revenge out of loneliness or seeking reconciliation.</p>
+  </div>
+  <div class="section-card">
+    <h3 class="section-title">Major Twist</h3>
+    <p>The realization that material possessions cannot replace genuine connection and understanding.</p>
+  </div>
+</div>
+</section>
+</main>
+</div>
+</body>
+</html>
